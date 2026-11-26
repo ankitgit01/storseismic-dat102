@@ -2,9 +2,10 @@
 old_*
 **/old_*
 
-# Data directories
+# Data and old directories
 data/
 SNIST/
+old/
 
 # Model training checkpoints & large experiment artifacts (generated when RUN_TRAINING = True)
 *checkpoint.pt
