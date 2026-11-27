@@ -8,14 +8,14 @@ PyTorch implementation, reproduction, and extended experimental evaluation of **
 
 ### 1. Multi-Dataset Field Workflow (`nb3_1`–`nb3_4`): Pure-Synthetic (`0%`) vs. Field-Mixed (`25%`) Stage 2A Denoising
 
-| Notebook | Dataset Pair (Synth + Field) | Stage 2A Mix | Denoise SNR / MSE (Synth) | Field Denoising ($r$ / Rem. Energy) | 1D Velocity MAE / $R^2$ |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **`nb3_1_stratton_segsalt.ipynb`** | SEG Salt + Stratton 3D (3D Land) | `0%` | `4.46 dB` / `1.70e-2` | $r = 0.5775$ (`67.91%`) | `162.5 m/s` / `0.6833` |
-| **`nb3_2_volve_segsalt.ipynb`** | SEG Salt + Volve 3D OBC (3D Marine) | `0%` | `4.52 dB` / `1.74e-2` | $r = 0.5854$ (`66.95%`) | **`117.1 m/s`** / **`0.7741`** |
-| **`nb3_2_alaska_openfwi_nomix.ipynb`** | OpenFWI + Alaska 31-81 (2D Land) | `0%` | `13.91 dB` / `6.52e-5` | $r = 0.0089$ (`100.11%`) *(collapse)* | `297.1 m/s` / `0.6977` |
-| **`nb3_3_failed_mobil_openfwi.ipynb`** | OpenFWI + Mobil AVO (2D Marine) | `0%` | **`16.18 dB`** / `4.45e-5` | $r = -0.0008$ (`100.82%`) *(collapse)* | `307.0 m/s` / `0.6917` |
-| **`nb3_3_mobil_openfwi_final.ipynb`** | OpenFWI + Mobil AVO (2D Marine) | `25%` | `15.49 dB` / `4.77e-5` | **`r = 0.4494`** (`80.97%`) | `298.0 m/s` / `0.6927` |
-| **`nb3_4_alaska_openfwi.ipynb`** | OpenFWI + Alaska 31-81 (2D Land) | `25%` | `9.67 dB` / `1.59e-4` | **`r = 0.5890`** (`65.67%`) | `296.0 m/s` / `0.7141` |
+| Notebook | Dataset Pair (Synth + Field) | Stage 2A Mix | Synth SNR | Synth MSE | Field Corr ($r$) | Rem. Energy | Vel MAE | Vel $R^2$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`nb3_1_stratton_segsalt.ipynb`** | SEG Salt + Stratton 3D (3D Land) | `0%` | `4.46 dB` | `1.70e-2` | `0.5775` | `67.91%` | `162.5 m/s` | `0.6833` |
+| **`nb3_2_volve_segsalt.ipynb`** | SEG Salt + Volve 3D OBC (3D Marine) | `0%` | `4.52 dB` | `1.74e-2` | `0.5854` | `66.95%` | **`117.1 m/s`** | **`0.7741`** |
+| **`nb3_2_alaska_openfwi_nomix.ipynb`** | OpenFWI + Alaska 31-81 (2D Land) | `0%` | `13.91 dB` | `6.52e-5` | `0.0089` *(collapse)* | `100.11%` | `297.1 m/s` | `0.6977` |
+| **`nb3_3_failed_mobil_openfwi.ipynb`** | OpenFWI + Mobil AVO (2D Marine) | `0%` | **`16.18 dB`** | `4.45e-5` | `-0.0008` *(collapse)* | `100.82%` | `307.0 m/s` | `0.6917` |
+| **`nb3_3_mobil_openfwi_final.ipynb`** | OpenFWI + Mobil AVO (2D Marine) | `25%` | `15.49 dB` | `4.77e-5` | **`0.4494`** | `80.97%` | `298.0 m/s` | `0.6927` |
+| **`nb3_4_alaska_openfwi.ipynb`** | OpenFWI + Alaska 31-81 (2D Land) | `25%` | `9.67 dB` | `1.59e-4` | **`0.5890`** | `65.67%` | `296.0 m/s` | `0.7141` |
 
 > **Key Takeaway:** Pure-synthetic Stage 2A fine-tuning (`0%` mix) transfers to 3D post-stack/OBC surveys (`nb3_1`, `nb3_2_volve`), but collapses on 2D pre-stack/land surveys (`nb3_3_failed`, `nb3_2_alaska_nomix`, $r \approx 0$, `~100%` energy removed). Mixing **25% field gathers + Gaussian noise** in Stage 2A (`nb3_3_mobil_openfwi_final`, `nb3_4_alaska_openfwi`) eliminates this domain collapse while preserving synthetic accuracy.
 
